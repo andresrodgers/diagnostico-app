@@ -1,0 +1,29 @@
+name: diagnostico-v2
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: diagnostico-v2-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8020:8000"
+    environment:
+      - ENVIRONMENT=production
+      - ALLOWED_ORIGIN=https://diagnostico.stockgi.com
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: diagnostico-v2-cloudflared
+    restart: unless-stopped
+    network_mode: host
+    command: tunnel --no-autoupdate run --token eyJhIjoiNGIyMzdlYjNjZjM4N2JhNjAzODIwNzA5YmNkY2E4OGEiLCJ0IjoiZTEzZmUzMzAtNTY0Yi00ZTZlLTlhYzEtZmRiZTNlNGZiODc4IiwicyI6Ik9ERmtPV1poT1RRdFltWmtOUzAwWkRJMExXSTNNMkV0TlRka1pXTmhaV0l5WlRObSJ9
+    depends_on:
+      - app

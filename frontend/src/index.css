@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #0D3B5E;
+  --color-accent: #4A9CC7;
+  --color-success: #2AA040;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --color-bg: #F0F2F5;
+  --color-surface: #FFFFFF;
+  --color-border: #D0D5DD;
+  --color-border-soft: #E4E7EC;
+  --color-text: #1A1A2E;
+  --color-text-muted: #6B7C93;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: Avenir, 'Avenir LT Std', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 600;
+}
+
+#root {
+  min-height: 100vh;
+}

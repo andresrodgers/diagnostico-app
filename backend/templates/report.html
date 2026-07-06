@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+@page {
+  size: Letter;
+  margin: 48mm 24mm 56mm;
+}
+
+@page cover {
+  size: Letter;
+  margin: 48mm 24mm 56mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #2B2B2B;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  background: #FFFFFF;
+}
+
+.letterhead {
+  position: fixed;
+  z-index: -1;
+  top: -48mm;
+  left: -24mm;
+  width: 216mm;
+  height: 279mm;
+}
+
+.page {
+  width: 100%;
+}
+
+.page.cover {
+  page: cover;
+  page-break-after: always;
+}
+
+.page.inner {
+  page-break-after: always;
+}
+
+.page:last-child {
+  page-break-after: auto;
+}
+
+.content {
+  width: 100%;
+}
+
+/* ── Portada ── */
+.title-band {
+  margin-top: 18mm;
+  margin-bottom: 10mm;
+}
+
+.eyebrow {
+  color: #0B9444;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 2mm 0 3mm;
+  color: #0B9444;
+  font-size: 23pt;
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.subtitle {
+  max-width: 150mm;
+  color: #4F5B66;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+
+/* ── Meta grid ── */
+.meta-grid {
+  display: table;
+  width: 100%;
+  margin-top: 9mm;
+  border-collapse: collapse;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.meta-row {
+  display: table-row;
+}
+
+.meta-label,
+.meta-value {
+  display: table-cell;
+  padding: 2.2mm 0;
+  vertical-align: top;
+  border-bottom: 0.4pt solid #DDE5DF;
+}
+
+.meta-label {
+  width: 38mm;
+  color: #5D6870;
+  font-size: 7.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.meta-value {
+  color: #2B2B2B;
+  padding-left: 4mm;
+}
+
+/* ── KPI ── */
+.kpi-row {
+  width: 100%;
+  margin-top: 9mm;
+  border-collapse: collapse;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.kpi-row td {
+  width: 25%;
+  padding: 0 5mm 0 0;
+  vertical-align: top;
+}
+
+.kpi-value {
+  color: #0B9444;
+  font-size: 18pt;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.kpi-label {
+  margin-top: 2mm;
+  color: #8896A0;
+  font-size: 7.5pt;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+/* ── Secciones ── */
+.section {
+  margin-top: 8mm;
+}
+
+.section-title {
+  margin: 0 0 3mm;
+  padding-bottom: 1.8mm;
+  border-bottom: 0.8pt solid #0B9444;
+  color: #0B9444;
+  font-size: 12pt;
+  font-weight: 800;
+}
+
+.text {
+  margin: 0;
+  line-height: 1.48;
+  color: #2B2B2B;
+}
+
+/* ── Dos columnas ── */
+.two-col {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.two-col .col {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+  padding-right: 6mm;
+}
+
+.two-col .col + .col {
+  padding-right: 0;
+  padding-left: 6mm;
+}
+
+.simple-list {
+  margin: 2mm 0 0;
+  padding-left: 5mm;
+}
+
+.simple-list li {
+  margin-bottom: 1.8mm;
+  line-height: 1.45;
+}
+
+/* ── Hallazgos ── */
+.group-sep {
+  margin-top: 7mm;
+  margin-bottom: 2mm;
+  padding-bottom: 1.5mm;
+  border-bottom: 0.8pt solid #D0DBD3;
+  font-size: 7.5pt;
+  font-weight: 800;
+  color: #5D6870;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.finding-card {
+  margin-top: 5mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.finding-card-head {
+  display: table;
+  width: 100%;
+  margin-bottom: 3mm;
+}
+
+.finding-card-title {
+  display: table-cell;
+  color: #0A6B30;
+  font-size: 10.5pt;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.finding-card-badge {
+  display: table-cell;
+  text-align: right;
+  font-size: 6.5pt;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: top;
+  padding-top: 1.5mm;
+}
+
+.finding-card-badge.sev-critical { color: #B91C1C; }
+.finding-card-badge.sev-high     { color: #B45309; }
+.finding-card-badge.sev-medium   { color: #0369A1; }
+.finding-card-badge.sev-info     { color: #5D6870; }
+
+.finding-row {
+  margin-top: 2.5mm;
+  padding-left: 4mm;
+  font-size: 8.8pt;
+  line-height: 1.45;
+  color: #2B2B2B;
+}
+
+.finding-label {
+  font-size: 6.5pt;
+  font-weight: 800;
+  color: #8896A0;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  display: block;
+  margin-bottom: 0.8mm;
+}
+
+.sample-list {
+  margin: 1.5mm 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sample-list li {
+  font-size: 8pt;
+  color: #334155;
+  padding: 1mm 0;
+  border-bottom: 0.3pt solid #F0F4F1;
+  line-height: 1.35;
+}
+
+/* ── Tablas de datos ── */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+  table-layout: fixed;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.table th {
+  padding: 2.3mm 2mm;
+  border-bottom: 0.9pt solid #0B9444;
+  color: #5D6870;
+  font-size: 7pt;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.table th.num {
+  text-align: center;
+}
+
+.table td {
+  padding: 2.2mm 2mm;
+  border-bottom: 0.4pt solid #DDE5DF;
+  color: #2B2B2B;
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+.table td.num {
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table tr:nth-child(even) td {
+  background: #F8FAF8;
+}
+
+.muted {
+  color: #66727A;
+}
+
+/* ── Antecedentes categóricas ── */
+.ant-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+  margin-top: 1mm;
+}
+
+.ant-table th {
+  padding: 1.8mm 2mm;
+  border-bottom: 0.7pt solid #0B9444;
+  color: #5D6870;
+  font-size: 7pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ant-table th.r, .ant-table td.r {
+  text-align: right;
+}
+
+.ant-table td {
+  padding: 1.8mm 2mm;
+  border-bottom: 0.3pt solid #EEF2EF;
+  vertical-align: middle;
+  color: #2B2B2B;
+  word-break: break-word;
+}
+
+.ant-table tr:nth-child(even) td {
+  background: #F8FAF8;
+}
+
+.ant-count {
+  font-weight: 700;
+  color: #0B9444;
+  white-space: nowrap;
+}
+
+.ant-pct {
+  color: #8896A0;
+  white-space: nowrap;
+}
+
+.ant-col-title {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #0A6B30;
+  margin-bottom: 1mm;
+}
+
+/* ── Encabezado de sección del template ── */
+.section-header {
+  display: table;
+  width: 100%;
+  margin-top: 12mm;
+  margin-bottom: 5mm;
+  padding-bottom: 2.5mm;
+  border-bottom: 1.8pt solid #0B9444;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.section-header-number {
+  display: table-cell;
+  width: 14mm;
+  color: #0B9444;
+  font-size: 16pt;
+  font-weight: 800;
+  vertical-align: bottom;
+  padding-bottom: 0.5mm;
+}
+
+.section-header-title {
+  display: table-cell;
+  color: #0A6B30;
+  font-size: 13pt;
+  font-weight: 800;
+  vertical-align: bottom;
+}
+
+.section-header-desc {
+  display: table-cell;
+  color: #5D6870;
+  font-size: 8pt;
+  text-align: right;
+  vertical-align: bottom;
+  padding-bottom: 1mm;
+}
+
+/* ── Subsección dentro de detalle ── */
+.subsection {
+  margin-top: 7mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.subsection-title {
+  margin: 0 0 2.5mm;
+  padding-bottom: 1.4mm;
+  border-bottom: 0.5pt solid #C8D9CB;
+  color: #3A6B45;
+  font-size: 9pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Pendiente placeholder ── */
+.pending-box {
+  margin-top: 4mm;
+  padding: 5mm 6mm;
+  border: 0.6pt dashed #B4C4B8;
+  border-radius: 2pt;
+  color: #5D6870;
+  font-size: 8.5pt;
+  font-style: italic;
+}
+
+</style>
+</head>
+<body>
+{% set overview = results.catalog_overview or {} %}
+{% set findings = results.executive_findings or [] %}
+{% set comp     = results.completeness or [] %}
+{% set exact    = results.exact_duplicates or [] %}
+{% set fuzzy    = results.fuzzy_duplicates or [] %}
+{% set uom      = results.uom or [] %}
+{% set tq       = results.text_quality or [] %}
+{% set dist     = results.distribution or [] %}
+{% set document = document_context or {} %}
+{% set raw      = results.raw_metrics or {} %}
+{% set token_dups = raw.token_duplicates or [] %}
+{% set value_std  = raw.value_standardization or [] %}
+{% set code_comp  = raw.code_composition or [] %}
+{% set stock      = raw.stock_ranking or [] %}
+{% set taxonomy   = raw.taxonomy_consistency or [] %}
+{% set severity_labels = {'critical': 'Crítico', 'high': 'Alto', 'medium': 'Medio', 'info': 'Informativo'} %}
+{% set severity_cls    = {'critical': 'sev-critical', 'high': 'sev-high', 'medium': 'sev-medium', 'info': 'sev-info'} %}
+
+{# Distribuciones categóricas para Antecedentes #}
+{% set cat_dist = [] %}
+{% for d in dist %}
+  {% if d.total_unique <= 25 and d["items"]|length > 0 %}
+    {% set _ = cat_dist.append(d) %}
+  {% endif %}
+{% endfor %}
+
+{# Grupos de hallazgos #}
+{% set finding_groups = [
+  ('Completitud de datos',        ['completeness']),
+  ('Calidad descriptiva',         ['taxonomy_consistency', 'text_quality', 'value_standardization']),
+  ('Duplicados y similitudes',    ['exact_duplicates', 'fuzzy_duplicates', 'token_duplicates']),
+  ('Composición del código',      ['code_composition']),
+  ('Estandarización de unidades', ['uom_standardization']),
+  ('Inventario y stock',          ['stock_ranking']),
+] %}
+
+{# Filtros por sección — Básicos #}
+{% set comp_bas = [] %}{% for r in comp %}{% if (section_map.get(r.column, 'basicos')) == 'basicos' %}{% set _ = comp_bas.append(r) %}{% endif %}{% endfor %}
+{% set exact_bas = [] %}{% for r in exact %}{% if (section_map.get(r.column, 'basicos')) == 'basicos' %}{% set _ = exact_bas.append(r) %}{% endif %}{% endfor %}
+{% set fuzzy_bas = [] %}{% for r in fuzzy %}{% if (section_map.get(r.column, 'basicos')) == 'basicos' %}{% set _ = fuzzy_bas.append(r) %}{% endif %}{% endfor %}
+{% set token_bas = [] %}{% for r in token_dups %}{% if (section_map.get(r.column, 'basicos')) == 'basicos' %}{% set _ = token_bas.append(r) %}{% endif %}{% endfor %}
+{% set tq_bas = [] %}{% for r in tq %}{% if (section_map.get(r.column, 'basicos')) == 'basicos' %}{% set _ = tq_bas.append(r) %}{% endif %}{% endfor %}
+{% set tax_bas = [] %}{% for r in taxonomy %}{% if (section_map.get(r.column, 'basicos')) == 'basicos' %}{% set _ = tax_bas.append(r) %}{% endif %}{% endfor %}
+{% set dist_bas = [] %}{% for r in cat_dist %}{% if (section_map.get(r.column, 'basicos')) == 'basicos' %}{% set _ = dist_bas.append(r) %}{% endif %}{% endfor %}
+{% set vstd_bas = [] %}{% for r in value_std %}{% if (section_map.get(r.column, 'basicos')) == 'basicos' %}{% set _ = vstd_bas.append(r) %}{% endif %}{% endfor %}
+
+{# Filtros por sección — Inventario #}
+{% set comp_inv = [] %}{% for r in comp %}{% if section_map.get(r.column) == 'inventario' %}{% set _ = comp_inv.append(r) %}{% endif %}{% endfor %}
+
+{# ¿Hay columnas de consumo? #}
+{% set _ns = namespace(has_consumo=false) %}
+{% for col, sec in section_map.items() %}{% if sec == 'consumo' %}{% set _ns.has_consumo = true %}{% endif %}{% endfor %}
+{% set has_consumo = _ns.has_consumo %}
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PÁGINA 1 — PORTADA
+════════════════════════════════════════════════════════════════ -->
+<section class="page cover">
+  <img class="letterhead" src="{{ membrete_data_uri }}" alt="">
+  <div class="content">
+    <div class="title-band">
+      <div class="eyebrow">Diagnóstico ejecutivo</div>
+      <h1>Catálogo de materiales y servicios</h1>
+      <p class="subtitle">
+        Informe de diagnóstico para revisar calidad, completitud, estructura, duplicidad y
+        estandarización del catálogo analizado.
+      </p>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-row"><div class="meta-label">Cliente</div><div class="meta-value">{{ document.client_name or 'Cliente no especificado' }}</div></div>
+      <div class="meta-row"><div class="meta-label">Proyecto</div><div class="meta-value">{{ document.project_name or 'Diagnóstico de catálogo' }}</div></div>
+      <div class="meta-row"><div class="meta-label">ERP / origen</div><div class="meta-value">{{ document.source_system or 'Archivo Excel' }}</div></div>
+      <div class="meta-row"><div class="meta-label">Universo analizado</div><div class="meta-value">{{ document.catalog_scope or 'Catálogo cargado en la sesión actual' }}</div></div>
+      <div class="meta-row"><div class="meta-label">Fecha de corte</div><div class="meta-value">{{ document.cut_off_date or 'No especificada' }}</div></div>
+      <div class="meta-row"><div class="meta-label">Archivo</div><div class="meta-value">{{ filename }}</div></div>
+      <div class="meta-row"><div class="meta-label">Hoja</div><div class="meta-value">{{ sheet_name }}</div></div>
+    </div>
+
+    <table class="kpi-row">
+      <tr>
+        <td><div class="kpi-value">{{ overview.total_rows or total_rows }}</div><div class="kpi-label">Registros</div></td>
+        <td><div class="kpi-value">{{ overview.total_columns or total_columns }}</div><div class="kpi-label">Columnas</div></td>
+        <td><div class="kpi-value">{{ overview.analyzed_columns or 0 }}</div><div class="kpi-label">Columnas analizadas</div></td>
+        <td><div class="kpi-value">{{ findings|length }}</div><div class="kpi-label">Hallazgos</div></td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PÁGINA 2 — OBJETIVO + ALCANCE + ANTECEDENTES
+════════════════════════════════════════════════════════════════ -->
+<section class="page inner">
+  <img class="letterhead" src="{{ membrete_data_uri }}" alt="">
+  <div class="content">
+
+    <div class="section">
+      <div class="section-title">Objetivo</div>
+      <p class="text">
+        Evaluar el estado del catálogo desde una perspectiva operativa y de dato maestro,
+        identificando brechas de completitud, calidad descriptiva, duplicidad, estandarización
+        y clasificación que afectan su uso confiable en procesos de compra, abastecimiento y gestión de inventarios.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Alcance</div>
+      <p class="text">
+        El presente diagnóstico se construyó sobre la hoja <strong>{{ sheet_name }}</strong>
+        del archivo <strong>{{ filename }}</strong>, con
+        <strong>{{ overview.selected_analyses or 0 }}</strong> ejecuciones de análisis sobre
+        <strong>{{ overview.analyzed_columns or 0 }}</strong> columnas priorizadas.
+        {% if document.scope_notes %}{{ document.scope_notes }}{% endif %}
+      </p>
+    </div>
+
+    {% if cat_dist %}
+    <div class="section">
+      <div class="section-title">Antecedentes del catálogo</div>
+      <p class="text" style="margin-bottom:4mm;">
+        Composición del catálogo según las columnas categóricas analizadas,
+        para contextualizar el universo de datos antes de los hallazgos.
+      </p>
+      <table style="width:100%; border-collapse:separate; border-spacing:6mm 0; margin-bottom:4mm;">
+        <tr>
+          {% for d in cat_dist[:2] %}
+          <td style="width:50%; vertical-align:top; padding:0;">
+            <div class="ant-col-title">{{ d.column }}</div>
+            <table class="ant-table">
+              <thead><tr>
+                <th style="text-align:left; width:60%;">Valor</th>
+                <th class="r" style="width:20%;">Cant.</th>
+                <th class="r" style="width:20%;">%</th>
+              </tr></thead>
+              <tbody>
+                {% for item in d["items"][:8] %}
+                <tr><td>{{ item.value }}</td><td class="r ant-count">{{ item.count }}</td><td class="r ant-pct">{{ item.pct|round(1) }}%</td></tr>
+                {% endfor %}
+                {% if d.others_count > 0 %}
+                <tr><td class="muted">Otros</td><td class="r ant-count muted">{{ d.others_count }}</td><td class="r ant-pct">—</td></tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </td>
+          {% endfor %}
+        </tr>
+      </table>
+      {% if cat_dist|length > 2 %}
+      <table style="width:100%; border-collapse:separate; border-spacing:6mm 0;">
+        <tr>
+          {% for d in cat_dist[2:4] %}
+          <td style="width:50%; vertical-align:top; padding:0;">
+            <div class="ant-col-title">{{ d.column }}</div>
+            <table class="ant-table">
+              <thead><tr>
+                <th style="text-align:left; width:60%;">Valor</th>
+                <th class="r" style="width:20%;">Cant.</th>
+                <th class="r" style="width:20%;">%</th>
+              </tr></thead>
+              <tbody>
+                {% for item in d["items"][:8] %}
+                <tr><td>{{ item.value }}</td><td class="r ant-count">{{ item.count }}</td><td class="r ant-pct">{{ item.pct|round(1) }}%</td></tr>
+                {% endfor %}
+                {% if d.others_count > 0 %}
+                <tr><td class="muted">Otros</td><td class="r ant-count muted">{{ d.others_count }}</td><td class="r ant-pct">—</td></tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </td>
+          {% endfor %}
+        </tr>
+      </table>
+      {% endif %}
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PÁGINA 3 — HALLAZGOS + CONSECUENCIAS + BENEFICIOS
+════════════════════════════════════════════════════════════════ -->
+<section class="page inner">
+  <img class="letterhead" src="{{ membrete_data_uri }}" alt="">
+  <div class="content">
+
+    <div class="section">
+      <div class="section-title">Hallazgos generales</div>
+      <p class="text" style="margin-bottom:2mm;">
+        A continuación se relacionan los hallazgos detectados por StockGI en el catálogo analizado,
+        organizados por categoría y acompañados de ejemplos puntuales de los datos.
+      </p>
+
+      {% if findings %}
+        {% for group_label, group_ids in finding_groups %}
+          {% set ns = namespace(shown=0) %}
+          {% for finding in findings %}
+            {% if finding.analysis_id in group_ids %}
+              {% if ns.shown == 0 %}
+                <div class="group-sep">{{ group_label }}</div>
+              {% endif %}
+              {% if ns.shown < 3 %}
+              {% set sev = (finding.severity|string)|lower %}
+              <div class="finding-card">
+                <div class="finding-card-head">
+                  <div class="finding-card-title">{{ finding.title }}</div>
+                  <div class="finding-card-badge {{ severity_cls.get(sev, 'sev-info') }}">
+                    {{ severity_labels.get(sev, finding.severity) }}
+                  </div>
+                </div>
+                <div class="finding-row"><span class="finding-label">Qué se encontró</span>{{ finding.summary }}</div>
+                <div class="finding-row"><span class="finding-label">Evidencia</span>{{ finding.evidence }}</div>
+                <div class="finding-row"><span class="finding-label">Impacto</span>{{ finding.business_impact }}</div>
+                <div class="finding-row"><span class="finding-label">Recomendación</span>{{ finding.recommendation }}</div>
+                {% if finding.sample_rows %}
+                <div class="finding-row">
+                  <span class="finding-label">Muestra</span>
+                  <ul class="sample-list">
+                    {% for sample in finding.sample_rows[:5] %}<li>{{ sample }}</li>{% endfor %}
+                  </ul>
+                </div>
+                {% endif %}
+              </div>
+              {% set ns.shown = ns.shown + 1 %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      {% else %}
+        <p class="text muted">No se consolidaron hallazgos en la ejecución actual.</p>
+      {% endif %}
+    </div>
+
+    <div class="section two-col" style="margin-top:10mm;">
+      <div class="col">
+        <div class="section-title">Consecuencias de un catálogo tóxico</div>
+        <ul class="simple-list">
+          {% for item in results.operational_consequences or ['Sin consecuencias registradas.'] %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="col">
+        <div class="section-title">Beneficios de la organización</div>
+        <ul class="simple-list">
+          {% for item in results.expected_benefits or ['Sin beneficios registrados.'] %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PÁGINA 4+ — DETALLE POR SECCIÓN
+════════════════════════════════════════════════════════════════ -->
+<section class="page">
+  <img class="letterhead" src="{{ membrete_data_uri }}" alt="">
+  <div class="content">
+
+    <!-- ─── SECCIÓN I: DATOS BÁSICOS ─────────────────────────── -->
+    <div class="section-header">
+      <div class="section-header-number">I</div>
+      <div class="section-header-title">Datos Básicos</div>
+      <div class="section-header-desc">Código · Descripción · UMB · Tipo · Grupo · Fabricante · Proveedor · N° Parte</div>
+    </div>
+
+    {% if comp_bas %}
+    <div class="subsection">
+      <div class="subsection-title">Completitud</div>
+      <table class="table">
+        <thead><tr>
+          <th style="width:46%;">Columna</th>
+          <th class="num" style="width:16%;">Nulos</th>
+          <th class="num" style="width:16%;">% Nulos</th>
+          <th class="num" style="width:22%;">Total registros</th>
+        </tr></thead>
+        <tbody>
+          {% for item in comp_bas %}
+          <tr>
+            <td>{{ item.column }}</td>
+            <td class="num">{{ item.null_count }}</td>
+            <td class="num" {% if item.null_rate > 0.3 %}style="color:#B91C1C;font-weight:700;"{% elif item.null_rate > 0.15 %}style="color:#B45309;font-weight:600;"{% endif %}>
+              {{ (item.null_rate * 100)|round(2) }}%
+            </td>
+            <td class="num">{{ item.total }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if tq_bas %}
+    <div class="subsection">
+      <div class="subsection-title">Calidad de texto</div>
+      <table class="table">
+        <thead><tr>
+          <th style="width:32%;">Columna</th>
+          <th class="num" style="width:10%;">Mín</th>
+          <th class="num" style="width:10%;">Máx</th>
+          <th class="num" style="width:14%;">Prom.</th>
+          <th class="num" style="width:17%;">Todo mayús</th>
+          <th class="num" style="width:17%;">Caract. esp.</th>
+        </tr></thead>
+        <tbody>
+          {% for item in tq_bas %}
+          <tr>
+            <td>{{ item.column }}</td>
+            <td class="num">{{ item.min_length }}</td>
+            <td class="num">{{ item.max_length }}</td>
+            <td class="num">{{ item.avg_length }}</td>
+            <td class="num" {% if item.all_caps_count > 0 %}style="color:#B45309;font-weight:600;"{% endif %}>{{ item.all_caps_count }}</td>
+            <td class="num" {% if item.special_chars_count > 0 %}style="color:#B45309;font-weight:600;"{% endif %}>{{ item.special_chars_count }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if exact_bas %}
+    <div class="subsection">
+      <div class="subsection-title">Duplicados exactos</div>
+      <table class="table">
+        <thead><tr>
+          <th style="width:28%;">Columna</th>
+          <th class="num" style="width:14%;">Filas dup.</th>
+          <th class="num" style="width:12%;">Grupos</th>
+          <th style="width:46%;">Muestra de valores</th>
+        </tr></thead>
+        <tbody>
+          {% for item in exact_bas %}
+          {% if item.total_duplicated_rows > 0 %}
+          <tr>
+            <td>{{ item.column }}</td>
+            <td class="num">{{ item.total_duplicated_rows }}</td>
+            <td class="num">{{ item.group_count }}</td>
+            <td>{% for group in item.groups[:2] %}{% for value in group["values"][:2] %}{{ value }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %} | {% endif %}{% endfor %}</td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if token_bas and token_bas|selectattr('group_count', 'gt', 0)|list %}
+    <div class="subsection">
+      <div class="subsection-title">Duplicados por reordenamiento de palabras</div>
+      <table class="table">
+        <thead><tr>
+          <th style="width:28%;">Columna</th>
+          <th class="num" style="width:14%;">Filas dup.</th>
+          <th class="num" style="width:12%;">Grupos</th>
+          <th style="width:46%;">Muestra de valores</th>
+        </tr></thead>
+        <tbody>
+          {% for item in token_bas %}
+          {% if item.group_count > 0 %}
+          <tr>
+            <td>{{ item.column }}</td>
+            <td class="num">{{ item.total_duplicated_rows }}</td>
+            <td class="num">{{ item.group_count }}</td>
+            <td>{% for group in item.groups[:2] %}{% for value in group["values"][:2] %}{{ value }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %} | {% endif %}{% endfor %}</td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if fuzzy_bas and fuzzy_bas|selectattr('group_count', 'gt', 0)|list %}
+    <div class="subsection">
+      <div class="subsection-title">Duplicados similares (fuzzy)</div>
+      <table class="table">
+        <thead><tr>
+          <th style="width:28%;">Columna</th>
+          <th class="num" style="width:14%;">Filas dup.</th>
+          <th class="num" style="width:12%;">Grupos</th>
+          <th style="width:46%;">Muestra de valores</th>
+        </tr></thead>
+        <tbody>
+          {% for item in fuzzy_bas %}
+          {% if item.group_count > 0 %}
+          <tr>
+            <td>{{ item.column }}</td>
+            <td class="num">{{ item.total_duplicated_rows }}</td>
+            <td class="num">{{ item.group_count }}</td>
+            <td>{% for group in item.groups[:2] %}{% for value in group["values"][:2] %}{{ value }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %} | {% endif %}{% endfor %}</td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if tax_bas %}
+    <div class="subsection">
+      <div class="subsection-title">Taxonomía</div>
+      <table class="table">
+        <thead><tr>
+          <th style="width:34%;">Columna</th>
+          <th class="num" style="width:20%;">Consistencia</th>
+          <th style="width:46%;">Patrón dominante</th>
+        </tr></thead>
+        <tbody>
+          {% for item in tax_bas %}
+          <tr>
+            <td>{{ item.column }}</td>
+            <td class="num" {% if item.consistency_pct < 60 %}style="color:#B91C1C;font-weight:700;"{% elif item.consistency_pct < 80 %}style="color:#B45309;font-weight:600;"{% endif %}>
+              {{ item.consistency_pct|round(1) }}%
+            </td>
+            <td>{{ item.dominant_pattern or '—' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if code_comp %}
+    <div class="subsection">
+      <div class="subsection-title">Composición del código</div>
+      {% for r in code_comp %}
+      <div style="margin-bottom:4mm; break-inside:avoid; page-break-inside:avoid;">
+        <p style="margin:0 0 2mm; font-size:8.5pt; font-weight:700; color:#0A6B30;">Columna: {{ r.column }}</p>
+        <table class="kpi-row" style="margin-top:0;">
+          <tr>
+            <td>
+              <div class="kpi-value" style="font-size:13pt; text-transform:capitalize;">{{ r.composition_type.replace('_', ' ') }}</div>
+              <div class="kpi-label">Tipo de codificación</div>
+            </td>
+            <td>
+              <div class="kpi-value" style="font-size:13pt; {% if r.unique_rate < 0.95 %}color:#B45309;{% endif %}">{{ (r.unique_rate * 100)|round(1) }}%</div>
+              <div class="kpi-label">Unicidad</div>
+            </td>
+            <td>
+              <div class="kpi-value" style="font-size:11pt; font-family:Courier New, monospace;">{{ r.dominant_format or '—' }}</div>
+              <div class="kpi-label">Patrón dominante</div>
+            </td>
+            <td>
+              <div class="kpi-value" style="font-size:13pt; {% if r.duplicate_count > 0 %}color:#B91C1C;{% endif %}">{{ r.duplicate_count }}</div>
+              <div class="kpi-label">Códigos duplicados</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if dist_bas %}
+    <div class="subsection">
+      <div class="subsection-title">Distribución de valores</div>
+      <table style="width:100%; border-collapse:separate; border-spacing:6mm 0;">
+        <tr>
+          {% for d in dist_bas[:2] %}
+          <td style="width:50%; vertical-align:top; padding:0;">
+            <div class="ant-col-title">{{ d.column }}</div>
+            <table class="ant-table">
+              <thead><tr>
+                <th style="text-align:left; width:60%;">Valor</th>
+                <th class="r" style="width:20%;">Cant.</th>
+                <th class="r" style="width:20%;">%</th>
+              </tr></thead>
+              <tbody>
+                {% for item in d["items"][:8] %}
+                <tr><td>{{ item.value }}</td><td class="r ant-count">{{ item.count }}</td><td class="r ant-pct">{{ item.pct|round(1) }}%</td></tr>
+                {% endfor %}
+                {% if d.others_count > 0 %}
+                <tr><td class="muted">Otros</td><td class="r ant-count muted">{{ d.others_count }}</td><td class="r ant-pct">—</td></tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </td>
+          {% endfor %}
+        </tr>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if vstd_bas and vstd_bas|selectattr('standardizable_groups', 'gt', 0)|list %}
+    <div class="subsection">
+      <div class="subsection-title">Variantes equivalentes</div>
+      <table class="table">
+        <thead><tr>
+          <th style="width:28%;">Columna</th>
+          <th class="num" style="width:16%;">Grupos</th>
+          <th style="width:56%;">Variantes detectadas</th>
+        </tr></thead>
+        <tbody>
+          {% for item in vstd_bas %}
+          {% if item.standardizable_groups > 0 %}
+          <tr>
+            <td>{{ item.column }}</td>
+            <td class="num">{{ item.standardizable_groups }}</td>
+            <td>{% for g in item.groups[:3] %}{{ g.canonical }}: {{ g.variants|join(', ') }}{% if not loop.last %} | {% endif %}{% endfor %}</td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if uom and uom|selectattr('standardizable_groups', 'gt', 0)|list %}
+    <div class="subsection">
+      <div class="subsection-title">Unidades de medida</div>
+      <table class="table">
+        <thead><tr>
+          <th style="width:28%;">Columna</th>
+          <th class="num" style="width:16%;">Grupos</th>
+          <th style="width:56%;">Variantes detectadas</th>
+        </tr></thead>
+        <tbody>
+          {% for item in uom %}
+          {% if item.standardizable_groups > 0 %}
+          <tr>
+            <td>{{ item.column }}</td>
+            <td class="num">{{ item.standardizable_groups }}</td>
+            <td>{% for group in item.variations[:3] %}{{ group.canonical }}: {{ group.variations|join(', ') }}{% if not loop.last %} | {% endif %}{% endfor %}</td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+
+    <!-- ─── SECCIÓN II: DATOS DE INVENTARIO ──────────────────── -->
+    <div class="section-header" style="page-break-before: auto;">
+      <div class="section-header-number">II</div>
+      <div class="section-header-title">Datos de Inventario</div>
+      <div class="section-header-desc">Planta · Centro · Almacén · Stock · Valor</div>
+    </div>
+
+    {% if comp_inv %}
+    <div class="subsection">
+      <div class="subsection-title">Completitud</div>
+      <table class="table">
+        <thead><tr>
+          <th style="width:46%;">Columna</th>
+          <th class="num" style="width:16%;">Nulos</th>
+          <th class="num" style="width:16%;">% Nulos</th>
+          <th class="num" style="width:22%;">Total registros</th>
+        </tr></thead>
+        <tbody>
+          {% for item in comp_inv %}
+          <tr>
+            <td>{{ item.column }}</td>
+            <td class="num">{{ item.null_count }}</td>
+            <td class="num" {% if item.null_rate > 0.3 %}style="color:#B91C1C;font-weight:700;"{% elif item.null_rate > 0.15 %}style="color:#B45309;font-weight:600;"{% endif %}>
+              {{ (item.null_rate * 100)|round(2) }}%
+            </td>
+            <td class="num">{{ item.total }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if stock %}
+    <div class="subsection">
+      <div class="subsection-title">Análisis de stock</div>
+      {% for r in stock %}
+      <div style="margin-bottom:6mm; break-inside:avoid; page-break-inside:avoid;">
+        <p style="margin:0 0 2mm; font-size:8.5pt; font-weight:700; color:#0A6B30;">Columna: {{ r.column }}</p>
+        <table class="kpi-row" style="margin-top:0; margin-bottom:3mm;">
+          <tr>
+            <td><div class="kpi-value" style="font-size:13pt;">{{ r.total_stock|int }}</div><div class="kpi-label">Stock total</div></td>
+            <td><div class="kpi-value" style="font-size:13pt;">{{ r.avg_stock|round(1) }}</div><div class="kpi-label">Promedio por ítem</div></td>
+            <td><div class="kpi-value" style="font-size:13pt; {% if r.zero_stock_pct > 30 %}color:#B45309;{% endif %}">{{ r.zero_stock_count }} ({{ r.zero_stock_pct|round(1) }}%)</div><div class="kpi-label">Sin stock</div></td>
+            <td><div class="kpi-value" style="font-size:13pt; color:#0B9444;">{{ r.nonzero_items }}</div><div class="kpi-label">Ítems activos</div></td>
+          </tr>
+        </table>
+
+        {% if r.top_items %}
+        <p style="margin:0 0 1.5mm; font-size:7pt; font-weight:700; color:#5D6870; text-transform:uppercase; letter-spacing:0.5px;">Top ítems por stock</p>
+        <table class="table">
+          <thead><tr>
+            <th style="width:8%;">#</th>
+            <th style="width:25%;">Código</th>
+            <th class="num" style="width:20%;">Stock</th>
+            <th style="width:47%;">Ubicación</th>
+          </tr></thead>
+          <tbody>
+            {% for item in r.top_items[:10] %}
+            <tr>
+              <td class="muted">{{ loop.index }}</td>
+              <td style="font-family:Courier New,monospace; font-size:8pt;">{{ item.code }}</td>
+              <td class="num" style="font-weight:700;">{{ item.stock|int }}</td>
+              <td class="muted">{{ item.location or '—' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+
+        {% if r.by_location %}
+        <p style="margin:3mm 0 1.5mm; font-size:7pt; font-weight:700; color:#5D6870; text-transform:uppercase; letter-spacing:0.5px;">Resumen por ubicación</p>
+        <table class="table">
+          <thead><tr>
+            <th style="width:40%;">Ubicación</th>
+            <th class="num" style="width:20%;">Stock total</th>
+            <th class="num" style="width:20%;">Ítems</th>
+            <th class="num" style="width:20%;">Sin stock</th>
+          </tr></thead>
+          <tbody>
+            {% for loc in r.by_location[:10] %}
+            <tr>
+              <td>{{ loc.location }}</td>
+              <td class="num" style="font-weight:700;">{{ loc.total_stock|int }}</td>
+              <td class="num">{{ loc.item_count }}</td>
+              <td class="num" {% if loc.zero_stock_count > 0 %}style="color:#B45309;"{% endif %}>{{ loc.zero_stock_count }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if not comp_inv and not stock %}
+    <div class="pending-box">No se analizaron columnas de inventario en esta sesión.</div>
+    {% endif %}
+
+
+    <!-- ─── SECCIÓN III: DATOS DE CONSUMO ────────────────────── -->
+    {% if has_consumo %}
+    <div class="section-header" style="page-break-before: auto;">
+      <div class="section-header-number">III</div>
+      <div class="section-header-title">Datos de Consumo</div>
+      <div class="section-header-desc">Consumos históricos por año</div>
+    </div>
+    <div class="pending-box">
+      El análisis de consumo histórico (rotación, clasificación ABC, ítems dormidos vs. activos) está en desarrollo.
+      Se habilitará en la próxima versión del diagnóstico.
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+</body>
+</html>
